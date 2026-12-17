@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#14110F" />
+  <title>വി.കെ. മുഹമ്മദ് കുട്ടി &amp; കദീജ (ഉണ്ണിമ്മ) — Family Tree</title>
+
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Noto Sans Malayalam -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Malayalam"', 'sans-serif'],
+            display: ['"Playfair Display"', '"Noto Sans Malayalam"', 'serif'],
+            serif: ['"Playfair Display"', '"Noto Sans Malayalam"', 'serif'],
+          },
+          colors: {
+            /* Warm Heritage Ivory/Cream Light Palette */
+            ivory: '#FAF6F0',
+            ivoryCard: '#FFFDF9',
+            /* Cozy Warm Charcoal/Espresso Dark Palette */
+            espresso: '#14110F',
+            espressoCard: '#1D1916',
+            espressoLift: '#26201C',
+            /* Warm Gold, Emerald & Soft Rose Accents */
+            heritageGold: '#D4A359',
+            heritageRose: '#D97B8A',
+            heritageEmerald: '#2E7D60',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       BASE MOBILE-FIRST RESET — GUARANTEED SMOOTH TOUCH SCROLLING
+       ===================================================================== */
+    html {
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .chip-strip {
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pb-safe {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+    }
+    .main-pb-safe {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 120px);
+    }
+
+    #sheetBody {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    /* =====================================================================
+       HEARTFELT ANIMATIONS & MICRO-INTERACTIONS
+       ===================================================================== */
+
+    /* 1. Ambient Floating Petals & Golden Warmth */
+    @keyframes floatUpDrift {
+      0% {
+        transform: translateY(105%) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% { opacity: 0.7; }
+      50% { transform: translateY(45%) translateX(14px) rotate(16deg) scale(1); }
+      85% { opacity: 0.55; }
+      100% {
+        transform: translateY(-15%) translateX(-10px) rotate(-12deg) scale(0.85);
+        opacity: 0;
+      }
+    }
+    .ambient-particle {
+      position: absolute;
+      bottom: -10px;
+      pointer-events: none;
+      animation: floatUpDrift var(--dur, 12s) linear infinite;
+      animation-delay: var(--delay, 0s);
+      will-change: transform, opacity;
+    }
+
+    /* 2. Living Roots Heartbeat Pulse & Radial Glow */
+    @keyframes gentleHeartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.09); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.06); }
+      56% { transform: scale(1); }
+    }
+    .heartbeat-crest {
+      animation: gentleHeartbeat 3.4s ease-in-out infinite;
+    }
+
+    /* Subtle Shimmer Sweep across Hero Card Golden Border */
+    @keyframes goldShimmer {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      45%, 100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    .hero-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(212, 163, 89, 0.22), transparent);
+      animation: goldShimmer 6.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* 3. Interactive Burst Particles (Hearts & Prayer Lanterns) */
+    @keyframes burstFloat {
+      0% {
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 1; }
+      100% {
+        transform: translate(var(--tx, 0px), var(--ty, -180px)) scale(var(--sc, 1.15)) rotate(var(--rot, 15deg));
+        opacity: 0;
+      }
+    }
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 80;
+      animation: burstFloat var(--bdur, 2.2s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    /* 4. Respectful Memorial Candlelight Pulse */
+    @keyframes candlePulse {
+      0%, 100% { opacity: 0.78; transform: scale(1); text-shadow: 0 0 6px rgba(212, 163, 89, 0.45); }
+      50% { opacity: 1; transform: scale(1.12); text-shadow: 0 0 12px rgba(245, 194, 107, 0.85); }
+    }
+    .candle-star {
+      display: inline-block;
+      animation: candlePulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes memorialAura {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 163, 89, 0.12), inset 0 0 24px rgba(212, 163, 89, 0.06); }
+      50% { box-shadow: 0 0 24px 2px rgba(212, 163, 89, 0.22), inset 0 0 32px rgba(212, 163, 89, 0.12); }
+    }
+    .memorial-glow-card {
+      animation: memorialAura 4.5s ease-in-out infinite;
+    }
+
+    /* 5. Scroll Reveal for Branch Cards */
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-card.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 6. Cascading Staggered Child Cards on Accordion Open */
+    @keyframes childCascadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-content.open {
+      grid-template-rows: 1fr;
+    }
+    .accordion-content.open .cascade-child {
+      animation: childCascadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--idx, 0) * 55ms);
+    }
+    .accordion-inner { overflow: hidden; }
+
+    /* 7. Tab Fade/Slide Transition */
+    @keyframes tabEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-animate {
+      animation: tabEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Sticky Header Compact State */
+    #appHeader {
+      transition: padding 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    #appHeader.header-scrolled {
+      padding-top: 0.45rem;
+      padding-bottom: 0.45rem;
+      box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =====================================================================
+       VERTICAL GROWING VINE CONNECTORS
+       ===================================================================== */
+    :root {
+      --vine-line: rgba(46, 125, 96, 0.32);
+      --vine-gold: rgba(212, 163, 89, 0.55);
+    }
+    .dark {
+      --vine-line: rgba(94, 189, 152, 0.28);
+      --vine-gold: rgba(212, 163, 89, 0.45);
+    }
+
+    .vtree-root-stem {
+      width: 2px;
+      height: 24px;
+      margin: 0 auto;
+      background: linear-gradient(to bottom, var(--vine-gold), var(--vine-line));
+    }
+
+    .vtree-branches {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    .vtree-branches::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0.65rem;
+      bottom: 1.75rem;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--vine-gold), var(--vine-line) 25%, var(--vine-line));
+      border-radius: 999px;
+    }
+
+    .vtree-branch-item { position: relative; }
+    .vtree-branch-item::before {
+      content: '';
+      position: absolute;
+      top: 1.65rem;
+      left: -0.85rem;
+      width: 0.85rem;
+      height: 2px;
+      background: var(--vine-line);
+    }
+    .vtree-branch-item::after {
+      content: '';
+      position: absolute;
+      top: calc(1.65rem - 4px);
+      left: calc(-0.85rem - 4px);
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #D4A359;
+      border: 2px solid #FAF6F0;
+      box-shadow: 0 0 0 2px rgba(212, 163, 89, 0.22);
+    }
+    .dark .vtree-branch-item::after {
+      border-color: #14110F;
+    }
+
+    .vtree-children {
+      position: relative;
+      padding-left: 1.25rem;
+      margin-top: 0.625rem;
+    }
+    .vtree-children::before {
+      content: '';
+      position: absolute;
+      top: -0.5rem;
+      left: 0.45rem;
+      bottom: 1.5rem;
+      width: 1.5px;
+      background: rgba(212, 163, 89, 0.32);
+    }
+    .vtree-child-item { position: relative; }
+    .vtree-child-item::before {
+      content: '';
+      position: absolute;
+      top: 1.35rem;
+      left: -0.8rem;
+      width: 0.8rem;
+      height: 1.5px;
+      background: rgba(212, 163, 89, 0.32);
+    }
+
+    /* =====================================================================
+       PINCH & PAN CANVAS VIEW CONNECTORS
+       ===================================================================== */
+    .canvas-bg {
+      background-image: radial-gradient(rgba(212, 163, 89, 0.22) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .dark .canvas-bg {
+      background-image: radial-gradient(rgba(212, 163, 89, 0.14) 1px, transparent 1px);
+    }
+    .htree-children {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      padding-top: 2rem;
+    }
+    .htree-children::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 1rem;
+      background: var(--vine-gold);
+      transform: translateX(-50%);
+    }
+    .htree-branch {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 1rem;
+    }
+    .htree-branch::before,
+    .htree-branch::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 1rem;
+      border-top: 2px solid var(--vine-gold);
+    }
+    .htree-branch::before { right: 50%; }
+    .htree-branch::after { left: 50%; border-left: 2px solid var(--vine-gold); }
+    .htree-branch:first-child::before { border-top: none; }
+    .htree-branch:last-child::after { border-top: none; }
+    .htree-branch:first-child::after { border-top-left-radius: 8px; }
+    .htree-branch:last-child::before { border-top-right-radius: 8px; border-right: 2px solid var(--vine-gold); }
+    .htree-branch:last-child::after { border-left: none; }
+
+    /* =====================================================================
+    /* =====================================================================
+       FAMILY GATHERING PARTY EFFECTS & MUSIC UI ANIMATIONS
+       ===================================================================== */
+
+    /* Festive Fairy Lights String Twinkle */
+    @keyframes fairyTwinkle {
+      0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.9);
+        filter: drop-shadow(0 0 3px currentColor);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.18);
+        filter: drop-shadow(0 0 9px currentColor);
+      }
+    }
+    .fairy-bulb {
+      transform-origin: center;
+      animation: fairyTwinkle var(--twinkle-dur, 2.4s) ease-in-out infinite;
+      animation-delay: var(--twinkle-delay, 0s);
+    }
+
+    /* Warm Gathering Bokeh Glow Pulse */
+    @keyframes bokehFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+      50% { transform: translate(8px, -10px) scale(1.15); opacity: 0.6; }
+    }
+    .gathering-bokeh {
+      animation: bokehFloat var(--bdur, 7s) ease-in-out infinite;
+      animation-delay: var(--bdelay, 0s);
+    }
+
+    /* Vertical Vine Stem Grow-In on Load */
+    @keyframes vineGrow {
+      from { transform: scaleY(0); opacity: 0; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+    .vtree-root-stem {
+      transform-origin: top center;
+      animation: vineGrow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Active Branch Node Golden Pulse */
+    @keyframes nodeGlow {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(212, 163, 89, 0.25); }
+      50% { box-shadow: 0 0 0 5px rgba(212, 163, 89, 0.45), 0 0 12px rgba(212, 163, 89, 0.65); }
+    }
+    .vtree-branch-item.branch-is-open::after {
+      animation: nodeGlow 2.4s ease-in-out infinite;
+    }
+
+    /* Family Spotlight Highlight Ring (Icebreaker Feature) */
+    @keyframes spotlightPulse {
+      0% { box-shadow: 0 0 0 0 rgba(212, 163, 89, 0.75); }
+      50% { box-shadow: 0 0 0 8px rgba(212, 163, 89, 0.25), 0 0 26px rgba(212, 163, 89, 0.45); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 163, 89, 0); }
+    }
+    .spotlight-active {
+      border-color: rgba(212, 163, 89, 0.9) !important;
+      animation: spotlightPulse 1.35s ease-in-out 3;
+    }
+
+    /* Animated Soft Music Equalizer Bars */
+    @keyframes eqDance1 { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+    @keyframes eqDance2 { 0%, 100% { height: 12px; } 50% { height: 5px; } }
+    @keyframes eqDance3 { 0%, 100% { height: 6px; } 50% { height: 15px; } }
+    .eq-bar {
+      width: 2.5px;
+      height: 5px;
+      border-radius: 999px;
+      background: currentColor;
+      transition: height 0.2s ease;
+    }
+    .music-playing .eq-bar:nth-child(1) { animation: eqDance1 0.9s ease-in-out infinite; }
+    .music-playing .eq-bar:nth-child(2) { animation: eqDance2 0.75s ease-in-out infinite; }
+    .music-playing .eq-bar:nth-child(3) { animation: eqDance3 1.05s ease-in-out infinite; }
+
+    /* =====================================================================
+       REDUCED MOTION ACCESSIBILITY
+       ===================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-card { opacity: 1 !important; transform: none !important; }
+      .ambient-particle, .fairy-bulb, .gathering-bokeh, #celebrationCanvas { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-[#EFE9DF] dark:bg-[#0D0B0A] text-stone-800 dark:text-stone-100 font-sans antialiased selection:bg-amber-500/30">
+
+  <!-- 60fps Gathering Celebration Confetti & Sparkle Overlay -->
+  <canvas id="celebrationCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-[75]" aria-hidden="true"></canvas>
+
+  <!-- Gentle Background Music (Soft & Peaceful Gathering Nasheed) -->
+  <audio id="bgMusic" src="background-music.mp3" loop preload="auto"></audio>
+
+  <!-- ==================== APP SHELL ==================== -->
+  <div class="relative mx-auto w-full max-w-[520px] min-h-[100dvh] bg-ivory dark:bg-espresso md:border-x md:border-amber-900/10 md:dark:border-amber-200/[0.07] md:shadow-2xl flex flex-col">
+
+    <!-- Subtle Ambient Background Warmth Overlay (Strictly pointer-events: none) -->
+    <div id="ambientBgLayer" class="fixed inset-0 max-w-[520px] mx-auto overflow-hidden pointer-events-none z-0 opacity-60 dark:opacity-45" aria-hidden="true"></div>
+
+    <!-- ==================== COMPACT STICKY TOP HEADER ==================== -->
+    <header id="appHeader" class="sticky top-0 z-30 backdrop-blur-xl bg-ivory/90 dark:bg-espresso/90 border-b border-amber-900/10 dark:border-amber-200/[0.08] px-4 py-3">
+      <!-- Warm Gold-to-Rose Scroll Progress Bar -->
+      <div class="absolute top-0 left-0 right-0 h-[3px] bg-transparent overflow-hidden pointer-events-none">
+        <div id="scrollProgressBar" class="h-full w-0 bg-gradient-to-r from-amber-500 via-rose-400 to-emerald-500 transition-[width] duration-75 ease-out"></div>
+      </div>
+
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500/20 via-rose-400/15 to-emerald-600/20 border border-amber-500/35 flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-5 h-5 text-amber-700 dark:text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-4.35-8.5-8.5C2 9.4 4.2 6 7.5 6c1.9 0 3.4 1.1 4.5 2.5C13.1 7.1 14.6 6 16.5 6 19.8 6 22 9.4 20.5 12.5 18.5 16.65 12 21 12 21z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-[14px] sm:text-[15px] font-bold tracking-tight text-stone-900 dark:text-amber-50 truncate leading-snug">
+              വി.കെ. മുഹമ്മദ് കുട്ടി &amp; കദീജ (ഉണ്ണിമ്മ)
+            </h1>
+            <p class="text-[11px] font-medium text-amber-700 dark:text-amber-300/90 leading-tight">
+              Family Heritage • 14 Children
+            </p>
+          </div>
+        </div>
+
+        <!-- Header Controls: Soft Music + Volume + Theme -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Soft Background Music Toggle Button -->
+          <button
+            id="musicToggleBtn"
+            onclick="toggleMusic(event)"
+            aria-label="Toggle Background Music"
+            title="Toggle Soft Gathering Music"
+            class="h-10 px-2.5 rounded-xl bg-amber-900/[0.06] dark:bg-amber-100/[0.07] border border-amber-900/10 dark:border-amber-200/[0.1] flex items-center justify-center gap-1.5 text-amber-800 dark:text-amber-300 active:scale-95 transition-all shrink-0"
+          >
+            <span id="musicEqBars" class="flex items-end gap-[2px] h-3.5" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </span>
+            <span id="musicBtnLabel" class="text-[11px] font-semibold hidden sm:inline">Music</span>
+          </button>
+
+          <!-- Soft Volume Popover Trigger -->
+          <button
+            id="volumePopoverBtn"
+            onclick="toggleVolumePopover(event)"
+            aria-label="Music Volume"
+            title="Adjust Soft Volume"
+            class="w-10 h-10 rounded-xl bg-amber-900/[0.06] dark:bg-amber-100/[0.07] border border-amber-900/10 dark:border-amber-200/[0.1] flex items-center justify-center text-stone-600 dark:text-stone-300 active:scale-95 transition-transform shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"/>
+            </svg>
+          </button>
+
+        <!-- Theme Toggle Button -->
+        <button
+          id="themeToggleBtn"
+          onclick="toggleTheme()"
+          aria-label="Toggle Dark/Light Mode"
+          class="w-10 h-10 rounded-xl bg-amber-900/[0.06] dark:bg-amber-100/[0.07] border border-amber-900/10 dark:border-amber-200/[0.1] flex items-center justify-center text-amber-800 dark:text-amber-300 active:scale-95 transition-transform shrink-0"
+        >
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+        </div>
+
+      <!-- Compact Soft Volume Popover -->
+      <div
+        id="musicVolumePopover"
+        class="hidden absolute right-4 top-[calc(100%+6px)] z-40 w-60 p-3.5 rounded-2xl backdrop-blur-xl bg-ivoryCard/95 dark:bg-espressoLift/95 border border-amber-500/35 shadow-2xl"
+      >
+        <div class="flex items-center justify-between text-[11px] font-semibold text-stone-700 dark:text-amber-100 mb-2">
+          <span>🎶 Soft Gathering Audio</span>
+          <span id="musicVolumeLabel" class="text-amber-700 dark:text-amber-300">4%</span>
+        </div>
+        <input
+          id="musicVolumeSlider"
+          type="range"
+          min="1"
+          max="15"
+          value="4"
+          oninput="setMusicVolume(this.value)"
+          class="w-full accent-amber-500 cursor-pointer"
+          aria-label="Soft Music Volume"
+        />
+        <div class="flex items-center justify-between text-[10px] text-stone-500 dark:text-stone-400 mt-1">
+          <span>Whisper</span>
+          <span>Gentle &amp; Happy</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN SCROLLABLE CONTENT ==================== -->
+    <main class="relative z-10 flex-1 px-4 pt-4 main-pb-safe">
+
+      <!-- ----------------------------------------------------------------- -->
+      <!-- TAB 1: VERTICAL INTERACTIVE TREE ("Tree")                         -->
+      <!-- ----------------------------------------------------------------- -->
+      <section id="tab-tree" class="space-y-4 tab-animate">
+        <!-- Action Pills Row -->
+        <div class="flex items-center justify-between gap-2">
+          <button
+            onclick="highlightRandomMember(event)"
+            class="order-2 min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/10 dark:bg-rose-400/12 border border-rose-400/30 text-rose-700 dark:text-rose-200 active:scale-95 transition-all flex items-center gap-1.5 shadow-sm"
+            title="Highlight a random family member"
+          >
+            <span>✨</span>
+            <span>Spotlight</span>
+          </button>
+          <button
+            id="expandCollapseAllBtn"
+            onclick="toggleExpandAll()"
+            class="order-1 min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold bg-ivoryCard dark:bg-espressoCard border border-emerald-700/20 dark:border-emerald-400/20 text-emerald-800 dark:text-emerald-300 active:scale-95 transition-all flex items-center gap-1.5 shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+            <span id="expandCollapseLabel">Expand All</span>
+          </button>
+
+          <button
+            onclick="openCanvasModal()"
+            class="order-3 min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/15 dark:bg-amber-400/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 active:scale-95 transition-all flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+            <span>Canvas View</span>
+          </button>
+        </div>
+
+        <!-- Living Roots Hero Card (വല്ലിപ്പ & വല്ലിമ്മ) -->
+        <div class="hero-shimmer relative overflow-hidden p-5 rounded-3xl bg-gradient-to-b from-amber-500/15 via-ivoryCard to-ivoryCard dark:from-amber-500/15 dark:via-espressoCard dark:to-espressoCard border border-amber-500/45 shadow-xl shadow-amber-900/10 text-center">
+          <!-- Hero Local Ambient Floating Petals -->
+          <div id="heroAmbientLayer" class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true"></div>
+
+          <!-- Festive Gathering Fairy Lights String & Warm Bokeh -->
+          <svg class="absolute top-0 left-0 right-0 w-full h-11 pointer-events-none opacity-85" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,4 Q100,26 200,10 Q300,26 400,4" fill="none" stroke="rgba(212, 163, 89, 0.45)" stroke-width="1.2"/>
+            <circle class="fairy-bulb text-amber-400" cx="35" cy="12" r="3.2" fill="currentColor" style="--twinkle-dur:2.1s;--twinkle-delay:0s"/>
+            <circle class="fairy-bulb text-rose-400" cx="80" cy="18" r="3.2" fill="currentColor" style="--twinkle-dur:2.7s;--twinkle-delay:0.4s"/>
+            <circle class="fairy-bulb text-emerald-400" cx="125" cy="17" r="3.2" fill="currentColor" style="--twinkle-dur:2.3s;--twinkle-delay:0.8s"/>
+            <circle class="fairy-bulb text-amber-200" cx="170" cy="12" r="3.4" fill="currentColor" style="--twinkle-dur:2.5s;--twinkle-delay:0.2s"/>
+            <circle class="fairy-bulb text-amber-400" cx="230" cy="12" r="3.4" fill="currentColor" style="--twinkle-dur:2.2s;--twinkle-delay:0.6s"/>
+            <circle class="fairy-bulb text-rose-400" cx="275" cy="17" r="3.2" fill="currentColor" style="--twinkle-dur:2.8s;--twinkle-delay:1.1s"/>
+            <circle class="fairy-bulb text-emerald-400" cx="320" cy="18" r="3.2" fill="currentColor" style="--twinkle-dur:2.4s;--twinkle-delay:0.3s"/>
+            <circle class="fairy-bulb text-amber-200" cx="365" cy="12" r="3.2" fill="currentColor" style="--twinkle-dur:2.6s;--twinkle-delay:0.9s"/>
+          </svg>
+          <div class="gathering-bokeh absolute -top-8 -left-8 w-28 h-28 rounded-full bg-amber-400/20 blur-2xl pointer-events-none" style="--bdur:7s;--bdelay:0s" aria-hidden="true"></div>
+          <div class="gathering-bokeh absolute -bottom-8 -right-8 w-32 h-32 rounded-full bg-rose-400/15 blur-2xl pointer-events-none" style="--bdur:8.5s;--bdelay:1.5s" aria-hidden="true"></div>
+
+          <div class="relative z-10">
+            <!-- Animated SVG Golden Heart & Family Tree Crest -->
+            <div onclick="openBottomSheet('root')" class="cursor-pointer">
+              <div class="mx-auto w-14 h-14 rounded-full bg-gradient-to-br from-amber-400/25 via-rose-400/20 to-emerald-500/20 border border-amber-500/40 flex items-center justify-center mb-3 shadow-inner">
+                <svg class="w-8 h-8 text-amber-600 dark:text-amber-300 heartbeat-crest" viewBox="0 0 32 32" fill="none">
+                  <path d="M16 27.5C16 27.5 6 21.2 4.2 14.3C2.8 9.2 6.8 5 11.4 5C13.8 5 15.2 6.3 16 7.8C16.8 6.3 18.2 5 20.6 5C25.2 5 29.2 9.2 27.8 14.3C26 21.2 16 27.5 16 27.5Z" fill="url(#heartGrad)" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M16 22V12M16 16L12.5 13M16 14.5L19.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  <defs>
+                    <linearGradient id="heartGrad" x1="4" y1="5" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#D4A359"/>
+                      <stop offset="1" stop-color="#D97B8A"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-1.5 mb-2.5">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-500/15 text-rose-700 dark:text-rose-200 border border-rose-400/30">
+                  ✨ കുടുംബ സംഗമം • Family Gathering
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30">
+                  വല്ലിപ്പ &amp; വല്ലിമ്മ
+                </span>
+              </div>
+
+
+              <h2 class="text-xl font-bold text-stone-900 dark:text-amber-50 tracking-tight leading-snug">
+                വി.കെ. മുഹമ്മദ് കുട്ടി
+              </h2>
+              <div class="my-1 text-sm font-serif italic font-bold text-rose-600 dark:text-rose-300">&amp;</div>
+              <h3 class="text-xl font-bold text-stone-900 dark:text-amber-50 tracking-tight leading-snug">
+                കദീജ (ഉണ്ണിമ്മ)
+              </h3>
+              <p class="mt-2 text-xs font-medium text-stone-600 dark:text-stone-400">
+                A Legacy of Love, Unity &amp; Blessings • 14 Children
+              </p>
+            </div>
+
+            <!-- Interactive "Send Love & Prayers" Button -->
+            <div class="mt-4 pt-3.5 border-t border-amber-900/10 dark:border-amber-200/[0.08] flex flex-wrap items-center justify-center gap-2">
+              <button
+                onclick="triggerGatheringCelebration(event)"
+                class="min-h-[42px] px-4 py-2 rounded-2xl text-xs font-semibold bg-gradient-to-r from-amber-500/20 via-rose-400/20 to-emerald-500/20 hover:from-amber-500/30 hover:to-rose-400/30 border border-amber-500/40 text-amber-900 dark:text-amber-100 active:scale-95 transition-all flex items-center justify-center gap-1.5 shadow-sm"
+              >
+                <span class="text-sm">🎉</span>
+                <span>Celebrate Gathering</span>
+              </button>
+              <button
+                onclick="triggerLoveBurst(event, 'family')"
+                class="w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-2xl text-xs font-semibold bg-gradient-to-r from-rose-500/15 via-amber-500/15 to-rose-500/15 hover:from-rose-500/25 hover:to-amber-500/25 border border-rose-400/35 text-rose-700 dark:text-rose-200 active:scale-95 transition-all flex items-center justify-center gap-2 shadow-sm"
+              >
+                <span class="text-sm">❤️</span>
+                <span>Send Love &amp; Prayers</span>
+              </button>
+              <button
+                onclick="openBottomSheet('root')"
+                class="w-full sm:w-auto min-h-[40px] px-3.5 py-1.5 rounded-2xl text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-600/10 border border-emerald-600/20 active:scale-95 transition-all"
+              >
+                14 Children • View Heritage
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vertical Growing Vine + 11 Branches -->
+        <div>
+          <div class="vtree-root-stem"></div>
+          <div id="verticalTreeBranches" class="vtree-branches space-y-3">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------------------- -->
+      <!-- TAB 2: SEARCH & LOCATION FILTER ("Search")                        -->
+      <!-- ----------------------------------------------------------------- -->
+      <section id="tab-search" class="hidden space-y-4">
+        <div class="relative">
+          <svg class="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search by name, spouse, or place..."
+            class="w-full min-h-[48px] pl-11 pr-10 py-2.5 rounded-2xl text-sm bg-ivoryCard dark:bg-espressoCard border border-amber-900/15 dark:border-amber-200/[0.1] focus:outline-none focus:ring-2 focus:ring-amber-500/45 placeholder:text-stone-400 dark:placeholder:text-stone-500 shadow-sm"
+          />
+          <button
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl flex items-center justify-center text-stone-400"
+            aria-label="Clear search"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2 px-0.5">
+            Filter by Location
+          </div>
+          <div id="locationChips" class="chip-strip flex items-center gap-2 no-scrollbar pb-1 -mx-4 px-4"></div>
+        </div>
+
+        <div class="flex items-center justify-between px-0.5">
+          <span id="searchCountLabel" class="text-xs font-medium text-stone-500 dark:text-stone-400"></span>
+          <button id="resetFilterBtn" onclick="clearSearch()" class="hidden text-xs font-semibold text-amber-700 dark:text-amber-300">
+            Clear Filter
+          </button>
+        </div>
+
+        <div id="searchResultsList" class="space-y-2.5"></div>
+      </section>
+
+      <!-- ----------------------------------------------------------------- -->
+      <!-- TAB 3: OVERVIEW & MEMORIES ("Overview")                           -->
+      <!-- ----------------------------------------------------------------- -->
+      <section id="tab-info" class="hidden space-y-5">
+        <!-- Animated Stat Counters Grid -->
+        <div id="overviewStatsGrid" class="grid grid-cols-2 gap-3"></div>
+
+        <!-- Tender Candlelight Memorial Section -->
+        <div class="memorial-glow-card p-4 rounded-3xl bg-gradient-to-b from-amber-500/[0.09] via-ivoryCard to-ivoryCard dark:from-amber-500/[0.1] dark:via-espressoCard dark:to-espressoCard border border-amber-500/30">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300 flex items-center justify-center text-sm candle-star">🕯️</span>
+              <div>
+                <h2 class="text-base font-bold text-stone-900 dark:text-amber-50 leading-tight">In Loving Memory</h2>
+                <span class="text-[11px] text-amber-800 dark:text-amber-300/90 font-medium">ചെറുപ്പത്തിലേ മരിച്ചവർ</span>
+              </div>
+            </div>
+            <button
+              onclick="triggerLoveBurst(event, 'prayer')"
+              class="min-h-[34px] px-3 rounded-xl text-[11px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30 active:scale-95 transition-transform"
+            >
+              Offer Prayer 🕯️
+            </button>
+          </div>
+          <p class="text-xs text-stone-600 dark:text-stone-400 mt-2 mb-3.5 leading-relaxed">
+            Forever cherished in our hearts — remembering the 3 beloved children of വി.കെ. മുഹമ്മദ് കുട്ടി &amp; കദീജ (ഉണ്ണിമ്മ) lost in childhood.
+          </p>
+          <div id="memorialList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Major Places Distribution -->
+        <div class="p-4 rounded-3xl bg-ivoryCard dark:bg-espressoCard border border-amber-900/10 dark:border-amber-200/[0.08]">
+          <h3 class="text-sm font-bold text-stone-900 dark:text-amber-50 mb-3">Places Connected</h3>
+          <div id="placesSummaryChips" class="flex flex-wrap gap-2"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== HEARTFELT BLESSING TOAST ==================== -->
+    <div
+      id="blessingToast"
+      class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] w-[90%] max-w-[420px] pointer-events-none opacity-0 -translate-y-3 transition-all duration-300"
+    >
+      <div class="px-4 py-3 rounded-2xl backdrop-blur-xl bg-ivoryCard/95 dark:bg-espressoLift/95 border border-amber-500/40 shadow-2xl text-center">
+        <p id="blessingToastText" class="text-xs sm:text-sm font-semibold text-stone-800 dark:text-amber-100 leading-relaxed"></p>
+      </div>
+    </div>
+
+    <!-- ==================== FLOATING BACK TO TOP BUTTON ==================== -->
+    <button
+      id="backToTopBtn"
+      onclick="scrollToTop()"
+      aria-label="Back to top"
+      title="Back to top"
+      class="fixed bottom-[86px] right-4 md:right-[calc(50%-244px)] z-30 w-11 h-11 rounded-full bg-gradient-to-br from-amber-600 to-rose-500 text-white shadow-lg shadow-amber-900/30 border border-white/25 flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300 active:scale-90"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+      </svg>
+    </button>
+
+    <!-- ==================== WELCOME GATHERING & SOFT MUSIC BANNER ==================== -->
+    <div
+      id="musicWelcomeBanner"
+      class="fixed bottom-[78px] left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-[490px] transition-all duration-300"
+    >
+      <div class="px-3.5 py-2.5 rounded-2xl backdrop-blur-xl bg-ivoryCard/95 dark:bg-espressoLift/95 border border-amber-500/40 shadow-xl flex items-center justify-between gap-2.5">
+        <button onclick="enterGatheringWithMusic(event)" class="flex items-center gap-2.5 text-left min-w-0 flex-1">
+          <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0 text-sm">🎶</span>
+          <span class="text-xs font-medium text-stone-700 dark:text-amber-100 leading-snug">
+            <strong class="font-semibold">Family Gathering!</strong> Tap to play soft peaceful music ✨
+          </span>
+        </button>
+        <button
+          onclick="dismissMusicBanner(event)"
+          aria-label="Dismiss music prompt"
+          class="w-7 h-7 rounded-lg bg-stone-500/10 text-stone-500 dark:text-stone-400 flex items-center justify-center shrink-0 text-xs font-bold"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== FIXED BOTTOM NAVIGATION BAR ==================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[520px] z-30 backdrop-blur-xl bg-ivory/92 dark:bg-espresso/92 border-t border-amber-900/10 dark:border-amber-200/[0.08] px-3 pt-2 pb-safe">
+      <div class="grid grid-cols-3 gap-1">
+        <button id="nav-tree" onclick="switchTab('tree')" class="min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-emerald-800 dark:text-amber-300 bg-amber-500/15 transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v4m0 0a3 3 0 100 6 3 3 0 000-6zm0 6v3m0 0H7a2 2 0 00-2 2v2m7-4h5a2 2 0 012 2v2"/></svg>
+          <span class="text-[11px] font-semibold">Tree</span>
+        </button>
+        <button id="nav-search" onclick="switchTab('search')" class="min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-stone-500 dark:text-stone-400 transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <span class="text-[11px] font-semibold">Search</span>
+        </button>
+        <button id="nav-info" onclick="switchTab('info')" class="min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-stone-500 dark:text-stone-400 transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="text-[11px] font-semibold">Overview</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== SLIDE-UP MOBILE BOTTOM SHEET ==================== -->
+  <div id="sheetBackdrop" onclick="closeBottomSheet()" class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200"></div>
+  <div
+    id="bottomSheet"
+    class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[520px] z-50 bg-ivoryCard dark:bg-espressoCard border-t border-amber-500/25 rounded-t-3xl shadow-2xl transform translate-y-full transition-transform duration-300 ease-out max-h-[85vh] flex flex-col"
+  >
+    <div onclick="closeBottomSheet()" class="pt-3 pb-2 flex flex-col items-center cursor-pointer">
+      <div class="w-11 h-1.5 rounded-full bg-stone-300 dark:bg-stone-600"></div>
+    </div>
+    <div class="px-5 pb-3 border-b border-amber-900/10 dark:border-amber-200/[0.08] flex items-center justify-between gap-2">
+      <div id="sheetBreadcrumb" class="text-[11px] font-semibold text-amber-700 dark:text-amber-300 truncate"></div>
+      <button onclick="closeBottomSheet()" aria-label="Close" class="w-9 h-9 rounded-xl bg-amber-900/[0.06] dark:bg-white/[0.07] flex items-center justify-center text-stone-500 dark:text-stone-300 shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="sheetBody" class="flex-1 overflow-y-auto px-5 py-4 pb-8 space-y-4"></div>
+  </div>
+
+  <!-- ==================== PINCH & PAN CANVAS MODAL ==================== -->
+  <div id="canvasModal" class="fixed inset-0 z-50 bg-ivory dark:bg-espresso hidden flex-col">
+    <div class="flex items-center justify-between px-4 py-3 backdrop-blur-xl bg-ivory/90 dark:bg-espresso/90 border-b border-amber-900/10 dark:border-amber-200/[0.08]">
+      <div>
+        <h2 class="text-sm font-bold text-stone-900 dark:text-amber-50">Canvas View</h2>
+        <p class="text-[11px] text-stone-500 dark:text-stone-400">Pinch to zoom &amp; drag to explore</p>
+      </div>
+      <button onclick="closeCanvasModal()" class="min-h-[44px] px-3.5 rounded-xl bg-amber-900/[0.07] dark:bg-white/[0.08] text-xs font-semibold text-stone-700 dark:text-stone-200 flex items-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        <span>Close</span>
+      </button>
+    </div>
+
+    <div id="canvasViewport" class="relative flex-1 overflow-hidden canvas-bg touch-none select-none cursor-grab active:cursor-grabbing">
+      <div id="canvasInner" class="origin-top-left inline-block p-12 will-change-transform">
+        <div id="canvasTreeContent" class="flex flex-col items-center"></div>
+      </div>
+
+      <div class="fixed bottom-6 right-4 z-20 flex flex-col rounded-2xl backdrop-blur-xl bg-ivoryCard/90 dark:bg-espressoCard/90 border border-amber-500/25 shadow-xl overflow-hidden">
+        <button onclick="zoomCanvas(0.18)" aria-label="Zoom In" title="Zoom In" class="w-11 h-11 flex items-center justify-center text-stone-700 dark:text-stone-200 border-b border-amber-900/10 dark:border-white/[0.08]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <button onclick="zoomCanvas(-0.18)" aria-label="Zoom Out" title="Zoom Out" class="w-11 h-11 flex items-center justify-center text-stone-700 dark:text-stone-200 border-b border-amber-900/10 dark:border-white/[0.08]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4"/></svg>
+        </button>
+        <button onclick="resetCanvasView()" aria-label="Reset" title="Reset" class="w-11 h-11 flex items-center justify-center text-amber-700 dark:text-amber-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. EXACT CORRECTED FAMILY DATA (Names, Identities & Places in Malayalam)
+    // =========================================================================
+    const familyData = {
+      root: {
+        id: 'root',
+        father: 'വി.കെ. മുഹമ്മദ് കുട്ടി',
+        mother: 'കദീജ (ഉണ്ണിമ്മ)',
+        totalChildren: 14
+      },
+      branches: [
+        {
+          id: 'b1', number: 1, name: 'ഫാത്തിമ ബീവി', alias: 'Fathima Beevi', deceased: true,
+          spouses: [{ label: 'ഭർത്താവ്', name: 'കോയക്കുട്ടി', deceased: true }],
+          children: [
+            { id: 'b1_c1', name: 'ഷംസുദ്ദീൻ', alias: 'Shamsudheen', spouses: [{ label: 'ഭാര്യ', name: 'സുബൈദ', deceased: false }], place: 'വടക്കാഞ്ചേരി', deceased: false },
+            { id: 'b1_c2', name: 'റസിയ', alias: 'Rasiya', spouses: [{ label: 'ഭർത്താവ്', name: 'മൂസ്സ', deceased: false }], place: 'ഓട്ടുപാറ', deceased: false },
+            { id: 'b1_c3', name: 'റംല', alias: 'Ramla', spouses: [{ label: 'ഭർത്താവ്', name: 'ഹൈദർ', deceased: false }], place: 'കടങ്ങോട്', deceased: false }
+          ]
+        },
+        {
+          id: 'b2', number: 2, name: 'ജമീല', alias: 'Jameela', deceased: true,
+          spouses: [{ label: 'ഭർത്താവ്', name: 'മൊയ്തുട്ടി', deceased: true }],
+          children: [
+            { id: 'b2_c1', name: 'സുഹ്‌റ', alias: 'Suhra', spouses: [{ label: 'ഭർത്താവ്', name: 'ഇബ്രാഹിം', deceased: true }], place: 'തൃശൂർ', deceased: false },
+            { id: 'b2_c2', name: 'അഷറഫ്', alias: 'Ashraf', spouses: [{ label: 'ഭാര്യ', name: 'ഹസീന', deceased: true }, { label: 'ഭാര്യ', name: 'നൂർജഹാൻ', deceased: false }], place: 'എറണാകുളം', deceased: false },
+            { id: 'b2_c3', name: 'ബീന', alias: 'Beena', spouses: [{ label: 'ഭർത്താവ്', name: 'അൻവർ', deceased: false }], place: 'എറണാകുളം', deceased: false }
+          ]
+        },
+        {
+          id: 'b3', number: 3, name: 'കുഞ്ഞുമോൻ', alias: 'Kunjumon', deceased: true,
+          spouses: [{ label: 'ഭാര്യ', name: 'ഉമ്മു ബീവി', deceased: false }],
+          children: [
+            { id: 'b3_c1', name: 'ഷാഹിദ', alias: 'Shahida', spouses: [{ label: 'ഭർത്താവ്', name: 'നസീർ', deceased: false }], place: 'ചിറക്കൽ (തൃശ്ശൂർ)', deceased: false },
+            { id: 'b3_c2', name: 'സജീന', alias: 'Sajeena', spouses: [{ label: 'ഭർത്താവ്', name: 'സൈനുദ്ദീൻ', deceased: false }], place: 'തൃശൂർ', deceased: false },
+            { id: 'b3_c3', name: 'സബീല', alias: 'Sabeela', spouses: [{ label: 'ഭർത്താവ്', name: 'അയൂബ്', deceased: false }], place: 'വാടാനപ്പള്ളി', deceased: false },
+            { id: 'b3_c4', name: 'ഷിറാസ്', alias: 'Shiraz', spouses: [{ label: 'ഭാര്യ', name: 'ജിൻഷ', deceased: false }], place: '', deceased: false }
+          ]
+        },
+        {
+          id: 'b4', number: 4, name: 'യൂസഫ്', alias: 'Yousaf', deceased: true,
+          spouses: [{ label: 'ഭാര്യ', name: 'സഫിയ', deceased: false }],
+          children: [
+            { id: 'b4_c1', name: 'നജ്മ', alias: 'Najma', spouses: [{ label: 'ഭർത്താവ്', name: 'കബീർ', deceased: false }], place: 'വടക്കാഞ്ചേരി', deceased: false },
+            { id: 'b4_c2', name: 'റാഫി', alias: 'Rafi', spouses: [{ label: 'ഭാര്യ', name: 'സബീല', deceased: false }], place: 'വടക്കാഞ്ചേരി', deceased: false },
+            { id: 'b4_c3', name: 'ഷെൻഫി', alias: 'Shenfi', spouses: [{ label: 'ഭാര്യ', name: 'നജീല', deceased: false }], place: 'വടക്കാഞ്ചേരി', deceased: false }
+          ]
+        },
+        {
+          id: 'b5', number: 5, name: 'മുഹമ്മദ്', alias: 'Muhammed', deceased: true,
+          spouses: [{ label: 'ഭാര്യ', name: 'ബീവാത്തു', deceased: true }],
+          children: [
+            { id: 'b5_c1', name: 'ഷിഹാബ്', alias: 'Shihab', spouses: [{ label: 'ഭാര്യ', name: 'ഷഹിന', deceased: false }], place: 'വടക്കാഞ്ചേരി', deceased: false },
+            { id: 'b5_c2', name: 'നസീമ', alias: 'Naseema', spouses: [{ label: 'ഭർത്താവ്', name: 'നസീർ', deceased: false }], place: 'ഇഞ്ചമുടി', deceased: false }
+          ]
+        },
+        {
+          id: 'b6', number: 6, name: 'നഫീസ', alias: 'Nafeesa', deceased: false,
+          spouses: [{ label: 'ഭർത്താവ്', name: 'അബ്ദുൽ കാതർ', deceased: true }],
+          children: [
+            { id: 'b6_c1', name: 'റഫീക്ക്', alias: 'Rafeeq', spouses: [{ label: 'ഭാര്യ', name: 'നദീറ', deceased: false }], place: 'വാവന്നൂർ', deceased: false },
+            { id: 'b6_c2', name: 'റഷീദ്', alias: 'Rasheed', spouses: [{ label: 'ഭാര്യ', name: 'റഹ്‌മത്ത്', deceased: false }], place: 'എടപ്പാൾ', deceased: false },
+            { id: 'b6_c3', name: 'ഷമീർ', alias: 'Shameer', spouses: [{ label: 'ഭാര്യ', name: 'ഷമീറ', deceased: false }], place: 'വാവന്നൂർ', deceased: false },
+            { id: 'b6_c4', name: 'സുമയ്യ', alias: 'Sumayya', spouses: [{ label: 'ഭർത്താവ്', name: 'കുഞ്ഞു മുഹമ്മദ്', deceased: false }], place: 'തൃത്താല', deceased: false },
+            { id: 'b6_c5', name: 'ഷാജഹാൻ', alias: 'Shajahan', spouses: [{ label: 'ഭാര്യ', name: 'സഫിയ', deceased: false }], place: 'വല്ലപ്പുഴ', deceased: false },
+            { id: 'b6_c6', name: 'മെഹ്റുന്നിസ', alias: 'Meharunnisa', spouses: [{ label: 'ഭർത്താവ്', name: 'സുബൈർ', deceased: false }], place: 'വാവന്നൂർ', deceased: false }
+          ]
+        },
+        {
+          id: 'b7', number: 7, name: 'ഉമൈവ', alias: 'Umaiva', deceased: true,
+          spouses: [{ label: 'ഭർത്താവ്', name: 'ഹബീബ്', deceased: true }],
+          children: [
+            { id: 'b7_c1', name: 'സമീന', alias: 'Sameena', spouses: [{ label: 'ഭർത്താവ്', name: 'മഹ്‌ദൂം', deceased: false }], place: '', deceased: false },
+            { id: 'b7_c2', name: 'ഷാഹിൻ', alias: 'Shahin', spouses: [{ label: 'ഭാര്യ', name: 'രഹ്‌ന', deceased: false }], place: '', deceased: false }
+          ]
+        },
+        {
+          id: 'b8', number: 8, name: 'ഷരീഫ', alias: 'Shareefa', deceased: false,
+          spouses: [{ label: 'ഭർത്താവ്', name: 'ഉമ്മർ', deceased: true }],
+          children: [
+            { id: 'b8_c1', name: 'ആസ്യ (അച്ചുട്ടി)', alias: 'Aasya Achutty', spouses: [{ label: 'ഭർത്താവ്', name: '(unspecified)', deceased: false }], place: '', deceased: true },
+            { id: 'b8_c2', name: 'സജി', alias: 'Saji', spouses: [{ label: 'ഭാര്യ', name: 'സിനി', deceased: false }], place: 'എറണാകുളം', deceased: false },
+            { id: 'b8_c3', name: 'ഫൈസൽ', alias: 'Faisal', spouses: [{ label: 'ഭാര്യ', name: 'അസീറ', deceased: false }], place: 'എറണാകുളം', deceased: false }
+          ]
+        },
+        {
+          id: 'b9', number: 9, name: 'സമദ്', alias: 'Samad', deceased: false,
+          spouses: [
+            { label: 'ഭാര്യ', name: 'സുബൈദ', deceased: true },
+            { label: 'ഭാര്യ', name: 'ഫാത്തിമ', deceased: false }
+          ],
+          children: [
+            { id: 'b9_c1', name: 'ഷഫീന', alias: 'Shafeena', spouses: [{ label: 'ഭർത്താവ്', name: 'ഫെസൽ', deceased: false }], place: 'കേച്ചേരി', deceased: false },
+            { id: 'b9_c2', name: 'ഷഹീർ', alias: 'Shaheer', spouses: [{ label: 'ഭാര്യ', name: 'ഷഹല', deceased: false }], place: 'മരത്തംകോട്', deceased: false },
+            { id: 'b9_c3', name: 'ഷംന', alias: 'Shamna', spouses: [], place: 'മരത്തംകോട്', deceased: false },
+            { id: 'b9_c4', name: 'തസ്‌നി', alias: 'Tasni', spouses: [{ label: 'ഭർത്താവ്', name: 'ബഷീർ', deceased: false }], place: 'തയ്യൂർ', deceased: false }
+          ]
+        },
+        {
+          id: 'b10', number: 10, name: 'സീതിക്കോയ', alias: 'Seethikoya', deceased: true,
+          spouses: [{ label: 'ഭാര്യ', name: 'ആമിന കുട്ടി', deceased: false }],
+          children: [
+            { id: 'b10_c1', name: 'അൻസിത് അഹമ്മദ്', alias: 'Ansith Ahmed', spouses: [], place: '', deceased: true },
+            { id: 'b10_c2', name: 'അൻസീത്', alias: 'Anseeth', spouses: [], place: 'വടക്കാഞ്ചേരി', deceased: false },
+            { id: 'b10_c3', name: 'കദീജ ജബിൻ', alias: 'Kadeeja Jabin', spouses: [], place: 'കുമരനെല്ലൂർ, ഓട്ടുപാറ', deceased: false }
+          ]
+        },
+        {
+          id: 'b11', number: 11, name: 'സുബൈദ', alias: 'Subaida', deceased: false,
+          spouses: [{ label: 'ഭർത്താവ്', name: 'യൂസഫ്', deceased: false }],
+          children: [
+            { id: 'b11_c1', name: 'സാബിറ', alias: 'Sabira', spouses: [{ label: 'ഭർത്താവ്', name: 'ലിയാക്കത്ത് അലി', deceased: false }], place: 'വാടാനപ്പള്ളി', deceased: false },
+            { id: 'b11_c2', name: 'സുബൈർ', alias: 'Subair', spouses: [{ label: 'ഭാര്യ', name: 'ഷാഹിദ', deceased: false }], place: 'തൃശൂർ', deceased: false },
+            { id: 'b11_c3', name: 'ഷബീർ', alias: 'Shabeer', spouses: [{ label: 'ഭാര്യ', name: 'ഫർസാന', deceased: false }], place: 'തൃശൂർ', deceased: false }
+          ]
+        }
+      ],
+      memorial: [
+        { id: 'm12', number: 12, name: 'സീതി', detail: '8 വയസ്സ്' },
+        { id: 'm13', number: 13, name: 'സമദ്', detail: '1.5 വയസ്സ്' },
+        { id: 'm14', number: 14, name: 'ഒരു പെൺകുട്ടി', detail: 'പ്രസവത്തിൽ മരിച്ചു' }
+      ]
+    };
+
+    const LOCATION_CHIPS = [
+      'All Places', 'വടക്കാഞ്ചേരി', 'തൃശൂർ', 'എറണാകുളം', 'വാവന്നൂർ',
+      'വാടാനപ്പള്ളി', 'ഓട്ടുപാറ', 'മരത്തംകോട്', 'ചിറക്കൽ',
+      'എടപ്പാൾ', 'തൃത്താല', 'വല്ലപ്പുഴ', 'കേച്ചേരി',
+      'തയ്യൂർ', 'ഇഞ്ചമുടി', 'കടങ്ങോട്', 'കുമരനെല്ലൂർ'
+    ];
+
+    const FAMILY_BLESSINGS = [
+      'May love, peace, and endless blessings always fill our family ❤️',
+      'May this bond of unity and warmth blossom for generations to come ✨',
+      'Forever grateful for the legacy and blessings of വല്ലിപ്പ & വല്ലിമ്മ 🌿',
+      'Wishing health, happiness, and harmony to every branch of our family 💛'
+    ];
+
+    const PRAYER_MESSAGES = [
+      'May their gentle souls rest in eternal peace and light 🕯️',
+      'Forever remembered with love, gratitude, and heartfelt prayers ✨',
+      'May the Almighty grant them forgiveness, mercy, and the highest paradise 🤲🕯️'
+    ];
+
+    // =========================================================================
+    // 2. STATE
+    // =========================================================================
+    let activeTab = 'tree';
+    let expandedBranches = new Set();
+    let searchQuery = '';
+    let activeLocation = 'All Places';
+    let blessingIdx = 0;
+    let prayerIdx = 0;
+    let toastTimer = null;
+
+    // Canvas State
+    let cPanX = 0, cPanY = 0, cScale = 0.65;
+    let isCanvasDragging = false;
+    let cStartX = 0, cStartY = 0;
+    let pinchStartDist = 0, pinchStartScale = 1;
+
+    // =========================================================================
+    // 3. AMBIENT PETALS & INTERACTIVE HEART/PRAYER BURSTS
+    // =========================================================================
+    function initAmbientParticles() {
+      const heroLayer = document.getElementById('heroAmbientLayer');
+      const bgLayer = document.getElementById('ambientBgLayer');
+
+      // Soft golden orbs & translucent leaves in hero
+      const heroShapes = ['✦', '🌿', '✿', '•', '✨', '•'];
+      heroLayer.innerHTML = Array.from({ length: 10 }, (_, i) => {
+        const left = 6 + (i * 9.5) % 88;
+        const dur = 8 + (i % 5) * 2.2;
+        const delay = -(i * 1.4);
+        const sym = heroShapes[i % heroShapes.length];
+        const size = sym === '•' ? 'text-lg text-amber-400/50' : 'text-xs text-amber-500/40 dark:text-amber-300/35';
+        return `<span class="ambient-particle ${size}" style="left:${left}%; --dur:${dur}s; --delay:${delay}s;">${sym}</span>`;
+      }).join('');
+
+      // Gentle background fireflies
+      bgLayer.innerHTML = Array.from({ length: 8 }, (_, i) => {
+        const left = 10 + (i * 12) % 85;
+        const dur = 14 + (i % 4) * 3;
+        const delay = -(i * 2.1);
+        return `<span class="ambient-particle w-1.5 h-1.5 rounded-full bg-amber-400/40 blur-[0.5px]" style="left:${left}%; --dur:${dur}s; --delay:${delay}s;"></span>`;
+      }).join('');
+    }
+
+    function showBlessingToast(message) {
+      const toast = document.getElementById('blessingToast');
+      const textEl = document.getElementById('blessingToastText');
+      textEl.textContent = message;
+      toast.classList.remove('opacity-0', '-translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-3');
+      }, 3200);
+    }
+
+    function triggerLoveBurst(event, mode = 'family', customName = '') {
+      if (event) event.stopPropagation();
+
+      const originX = (event && event.clientX) ? event.clientX : window.innerWidth / 2;
+      const originY = (event && event.clientY) ? event.clientY : window.innerHeight * 0.55;
+
+      const isPrayer = mode === 'prayer';
+      const symbols = isPrayer
+        ? ['🕯️', '✨', '✦', '🌟', '💛']
+        : ['❤️', '💛', '✨', '🌸', '💕'];
+
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-particle select-none';
+        el.textContent = symbols[i % symbols.length];
+        const tx = (Math.random() - 0.5) * 180;
+        const ty = -(90 + Math.random() * 170);
+        const rot = (Math.random() - 0.5) * 40;
+        const sc = 0.85 + Math.random() * 0.65;
+        const dur = 1.6 + Math.random() * 1.1;
+
+        el.style.left = `${originX}px`;
+        el.style.top = `${originY}px`;
+        el.style.fontSize = `${14 + Math.random() * 10}px`;
+        el.style.setProperty('--tx', `${tx}px`);
+        el.style.setProperty('--ty', `${ty}px`);
+        el.style.setProperty('--rot', `${rot}deg`);
+        el.style.setProperty('--sc', sc);
+        el.style.setProperty('--bdur', `${dur}s`);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), dur * 1000 + 50);
+      }
+
+      if (isPrayer) {
+        const msg = customName
+          ? `Offering heartfelt prayers & remembrance for ${customName} 🕯️`
+          : PRAYER_MESSAGES[prayerIdx++ % PRAYER_MESSAGES.length];
+        showBlessingToast(msg);
+      } else {
+        const msg = customName
+          ? `Sending warm love & blessings to ${customName} ❤️`
+          : FAMILY_BLESSINGS[blessingIdx++ % FAMILY_BLESSINGS.length];
+        showBlessingToast(msg);
+      }
+    }
+
+    // =========================================================================
+    // 4. UI HELPERS
+    // =========================================================================
+    function deceasedBadge() {
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium bg-amber-500/12 text-amber-800 dark:text-amber-300 border border-amber-500/25 shrink-0"><span class="candle-star">✦</span> മരിച്ചു</span>`;
+    }
+
+    function placePill(place) {
+      if (!place) return '';
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-600/10 text-emerald-800 dark:text-emerald-300 border border-emerald-600/20">📍 ${place}</span>`;
+    }
+
+    function formatSpouses(spouses) {
+      if (!spouses || spouses.length === 0) return '';
+      return spouses.map(s =>
+        `<span class="inline-flex items-center gap-1 flex-wrap">${s.label}: <strong class="font-medium text-stone-800 dark:text-stone-200">${s.name}</strong>${s.deceased ? deceasedBadge() : ''}</span>`
+      ).join('<span class="mx-1 text-stone-400">•</span>');
+    }
+
+    // =========================================================================
+    // 5. TAB NAVIGATION & THEME
+    // =========================================================================
+    function switchTab(tab) {
+      activeTab = tab;
+      ['tree', 'search', 'info'].forEach(t => {
+        const section = document.getElementById(`tab-${t}`);
+        const isCurrent = t === tab;
+        section.classList.toggle('hidden', !isCurrent);
+        if (isCurrent) {
+          section.classList.remove('tab-animate');
+          void section.offsetWidth;
+          section.classList.add('tab-animate');
+        }
+
+        const navBtn = document.getElementById(`nav-${t}`);
+        navBtn.className = isCurrent
+          ? 'min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-emerald-800 dark:text-amber-300 bg-amber-500/15 transition-all'
+          : 'min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-stone-500 dark:text-stone-400 transition-all';
+      });
+
+      if (tab === 'info') animateStatCounters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', isDark ? '#14110F' : '#FAF6F0');
+    }
+
+    // =========================================================================
+    // 6. TAB 1: VERTICAL TREE WITH SCROLL-REVEAL & CASCADING ACCORDION
+    // =========================================================================
+    let revealObserver = null;
+
+    function observeRevealCards() {
+      if (revealObserver) revealObserver.disconnect();
+      const cards = document.querySelectorAll('.reveal-card');
+      if (!('IntersectionObserver' in window)) {
+        cards.forEach(el => el.classList.add('revealed'));
+        return;
+      }
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+      cards.forEach(el => revealObserver.observe(el));
+    }
+
+    function renderVerticalTree(skipReveal = false) {
+      const container = document.getElementById('verticalTreeBranches');
+      const allExpanded = expandedBranches.size === familyData.branches.length;
+      document.getElementById('expandCollapseLabel').textContent = allExpanded ? 'Collapse All' : 'Expand All';
+
+      container.innerHTML = familyData.branches.map(b => {
+        const isOpen = expandedBranches.has(b.id);
+        return `
+          <div id="branch-card-${b.id}" class="vtree-branch-item ${isOpen ? 'branch-is-open' : ''} ${skipReveal ? '' : 'reveal-card'}">
+            <div class="rounded-2xl bg-ivoryCard dark:bg-espressoCard border ${isOpen ? 'border-amber-500/50 shadow-md shadow-amber-900/10' : 'border-amber-900/10 dark:border-amber-200/[0.08]'} shadow-sm overflow-hidden transition-all">
+              <!-- Branch Header -->
+              <div onclick="toggleBranch('${b.id}')" class="p-3.5 min-h-[64px] flex items-center justify-between gap-2.5 cursor-pointer active:bg-amber-500/[0.05] transition-colors">
+                <div class="flex items-start gap-3 min-w-0">
+                  <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-600/15 to-amber-500/15 text-emerald-800 dark:text-amber-300 border border-amber-500/25 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                    ${b.number}
+                  </span>
+    
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <h3 class="text-[15px] font-bold text-stone-900 dark:text-amber-50 leading-snug">${b.name}</h3>
+                      ${b.deceased ? deceasedBadge() : ''}
+                    </div>
+                    <div class="mt-0.5 text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                      ${formatSpouses(b.spouses)}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button
+                    onclick="event.stopPropagation(); openBottomSheet('${b.id}')"
+                    aria-label="Details"
+                    class="w-9 h-9 rounded-xl bg-amber-900/[0.05] dark:bg-white/[0.06] text-stone-500 dark:text-stone-300 flex items-center justify-center active:scale-95"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </button>
+                  <div class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1 ${isOpen ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300' : 'bg-amber-900/[0.05] dark:bg-white/[0.06] text-stone-600 dark:text-stone-300'}">
+                    <span>${b.children.length}</span>
+                    <svg class="w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cascading Grandchildren Accordion -->
+              <div class="accordion-content ${isOpen ? 'open' : ''}">
+                <div class="accordion-inner">
+                  <div class="px-3.5 pb-3.5 pt-1 border-t border-amber-900/[0.08] dark:border-amber-200/[0.06]">
+                    <div class="vtree-children space-y-2">
+                      ${b.children.map((c, idx) => `
+                        <div
+                          id="child-card-${c.id}"
+                          onclick="openBottomSheet('${c.id}')"
+                          style="--idx:${idx};"
+                          class="vtree-child-item cascade-child p-3 rounded-xl bg-ivory dark:bg-espressoLift/90 border border-amber-900/10 dark:border-amber-200/[0.07] active:scale-[0.99] transition-transform cursor-pointer"
+                        >
+                          <div class="flex items-start justify-between gap-2">
+                            <span class="text-sm font-semibold text-stone-900 dark:text-amber-50 leading-snug">${c.name}</span>
+                            ${c.deceased ? deceasedBadge() : ''}
+                          </div>
+                          ${c.spouses.length > 0 ? `<div class="mt-1 text-xs text-stone-500 dark:text-stone-400 leading-relaxed">${formatSpouses(c.spouses)}</div>` : ''}
+                          ${c.place ? `<div class="mt-1.5">${placePill(c.place)}</div>` : ''}
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (!skipReveal) observeRevealCards();
+    }
+
+    function toggleBranch(id) {
+      const wasOpen = expandedBranches.has(id);
+      if (wasOpen) expandedBranches.delete(id);
+      else expandedBranches.add(id);
+      renderVerticalTree(true);
+
+      if (!wasOpen) {
+        requestAnimationFrame(() => {
+          const cardEl = document.getElementById(`branch-card-${id}`);
+          if (cardEl) {
+            const headerOffset = 76;
+            const rect = cardEl.getBoundingClientRect();
+            if (rect.top < headerOffset || rect.bottom > window.innerHeight - 95) {
+              const targetY = window.scrollY + rect.top - headerOffset;
+              window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+            }
+          }
+        });
+      }
+    }
+
+    function toggleExpandAll() {
+      if (expandedBranches.size === familyData.branches.length) expandedBranches.clear();
+      else familyData.branches.forEach(b => expandedBranches.add(b.id));
+      renderVerticalTree(true);
+    }
+
+    // =========================================================================
+    // 7. TAB 2: SEARCH & LOCATION CHIPS
+    // =========================================================================
+    function renderLocationChips() {
+      const container = document.getElementById('locationChips');
+      container.innerHTML = LOCATION_CHIPS.map(loc => {
+        const isActive = activeLocation === loc;
+        return `
+          <button
+            onclick="selectLocation('${loc}')"
+            class="snap-start min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all border ${
+              isActive
+                ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm'
+                : 'bg-ivoryCard dark:bg-espressoCard text-stone-600 dark:text-stone-300 border-amber-900/15 dark:border-amber-200/[0.1]'
+            }"
+          >
+            ${loc}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectLocation(loc) {
+      activeLocation = loc;
+      renderLocationChips();
+      renderSearchResults();
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      activeLocation = 'All Places';
+      document.getElementById('searchInput').value = '';
+      renderLocationChips();
+      renderSearchResults();
+    }
+
+    function renderSearchResults() {
+      const q = searchQuery.trim().toLowerCase();
+      const loc = activeLocation;
+      const isFiltered = q !== '' || loc !== 'All Places';
+
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', q === '');
+      document.getElementById('resetFilterBtn').classList.toggle('hidden', !isFiltered);
+
+      const results = [];
+      familyData.branches.forEach(b => {
+        if (loc === 'All Places') {
+          const bPool = [b.name, b.alias, ...b.spouses.map(s => s.name)].join(' ').toLowerCase();
+          if (!q || bPool.includes(q)) results.push({ type: 'branch', item: b });
+        }
+        b.children.forEach(c => {
+          const cPool = [c.name, c.alias, c.place, ...c.spouses.map(s => s.name)].join(' ').toLowerCase();
+          const matchesQ = !q || cPool.includes(q);
+          const matchesLoc = loc === 'All Places' || (c.place && (c.place.includes(loc) || (loc === 'തൃശൂർ' && c.place.includes('തൃശ്ശൂർ'))));
+          if (matchesQ && matchesLoc) results.push({ type: 'child', item: c, parent: b });
+        });
+      });
+
+      document.getElementById('searchCountLabel').textContent = `${results.length} ${results.length === 1 ? 'member' : 'members'}`;
+      const listEl = document.getElementById('searchResultsList');
+
+      if (results.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-12 text-center rounded-2xl bg-ivoryCard dark:bg-espressoCard border border-amber-900/10 dark:border-amber-200/[0.08]">
+            <p class="text-sm text-stone-500 dark:text-stone-400">No matching family members found.</p>
+            <button onclick="clearSearch()" class="mt-3 min-h-[44px] px-4 rounded-xl bg-emerald-700 text-white text-xs font-semibold">Show All Members</button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = results.map(r => {
+        if (r.type === 'branch') {
+          const b = r.item;
+          return `
+            <div onclick="openBottomSheet('${b.id}')" class="p-3.5 rounded-2xl bg-ivoryCard dark:bg-espressoCard border border-amber-900/10 dark:border-amber-200/[0.08] active:scale-[0.99] transition-transform cursor-pointer">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-amber-700 dark:text-amber-300">Branch ${b.number} • 2nd Generation</span>
+                <span class="text-[11px] text-stone-400">${b.children.length} children</span>
+              </div>
+              <div class="mt-1 flex items-center gap-1.5 flex-wrap">
+                <span class="text-[15px] font-bold text-stone-900 dark:text-amber-50">${b.name}</span>
+                ${b.deceased ? deceasedBadge() : ''}
+              </div>
+              <div class="mt-0.5 text-xs text-stone-500 dark:text-stone-400">${formatSpouses(b.spouses)}</div>
+            </div>
+          `;
+        }
+        const c = r.item, p = r.parent;
+        return `
+          <div onclick="openBottomSheet('${c.id}')" class="p-3.5 rounded-2xl bg-ivoryCard dark:bg-espressoCard border border-amber-900/10 dark:border-amber-200/[0.08] active:scale-[0.99] transition-transform cursor-pointer">
+            <div class="flex items-start justify-between gap-2">
+              <div class="text-[15px] font-bold text-stone-900 dark:text-amber-50 leading-snug">${c.name}</div>
+              ${c.deceased ? deceasedBadge() : ''}
+            </div>
+            ${c.spouses.length > 0 ? `<div class="mt-1 text-xs text-stone-500 dark:text-stone-400">${formatSpouses(c.spouses)}</div>` : ''}
+            <div class="mt-2 flex flex-wrap items-center gap-2">
+              ${c.place ? placePill(c.place) : ''}
+              <span class="text-[11px] text-stone-500 dark:text-stone-400 bg-amber-900/[0.05] dark:bg-white/[0.06] px-2 py-0.5 rounded-md">Branch ${p.number}: ${p.name}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. TAB 3: OVERVIEW, ANIMATED STAT COUNTERS & MEMORIES
+    // =========================================================================
+    function renderOverview() {
+      const totalGrandchildren = familyData.branches.reduce((acc, b) => acc + b.children.length, 0);
+      const uniquePlacesCount = LOCATION_CHIPS.length - 1;
+
+      document.getElementById('overviewStatsGrid').innerHTML = `
+        <div class="p-4 rounded-2xl bg-ivoryCard dark:bg-espressoCard border border-amber-900/10 dark:border-amber-200/[0.08]">
+          <div class="stat-counter text-3xl font-bold text-amber-600 dark:text-amber-300 font-serif" data-target="14">0</div>
+          <div class="text-xs font-medium text-stone-500 dark:text-stone-400 mt-0.5">Total Children</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-ivoryCard dark:bg-espressoCard border border-amber-900/10 dark:border-amber-200/[0.08]">
+          <div class="stat-counter text-3xl font-bold text-emerald-700 dark:text-emerald-400 font-serif" data-target="11">0</div>
+          <div class="text-xs font-medium text-stone-500 dark:text-stone-400 mt-0.5">Family Branches</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-ivoryCard dark:bg-espressoCard border border-amber-900/10 dark:border-amber-200/[0.08]">
+          <div class="stat-counter text-3xl font-bold text-rose-600 dark:text-rose-300 font-serif" data-target="${totalGrandchildren}">0</div>
+          <div class="text-xs font-medium text-stone-500 dark:text-stone-400 mt-0.5">Grandchildren</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-ivoryCard dark:bg-espressoCard border border-amber-900/10 dark:border-amber-200/[0.08]">
+          <div class="stat-counter text-3xl font-bold text-amber-700 dark:text-amber-200 font-serif" data-target="${uniquePlacesCount}">0</div>
+          <div class="text-xs font-medium text-stone-500 dark:text-stone-400 mt-0.5">Places Connected</div>
+        </div>
+      `;
+
+      document.getElementById('memorialList').innerHTML = familyData.memorial.map(m => `
+        <div class="p-3.5 rounded-2xl bg-ivory/90 dark:bg-espressoLift/90 border border-amber-500/20 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-bold text-stone-900 dark:text-amber-50">${m.number}. ${m.name}</div>
+            <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">${m.detail}</div>
+          </div>
+          ${deceasedBadge()}
+        </div>
+      `).join('');
+
+      document.getElementById('placesSummaryChips').innerHTML = LOCATION_CHIPS.slice(1).map(loc => `
+        <button onclick="jumpToLocation('${loc}')" class="min-h-[36px] px-3 py-1 rounded-xl text-xs font-medium bg-amber-900/[0.06] dark:bg-white/[0.06] text-stone-700 dark:text-stone-200 active:scale-95 transition-transform">
+          📍 ${loc}
+        </button>
+      `).join('');
+    }
+
+    function animateStatCounters() {
+      const counters = document.querySelectorAll('.stat-counter');
+      counters.forEach(el => {
+        const target = parseInt(el.dataset.target, 10) || 0;
+        const duration = 650;
+        const start = performance.now();
+        const step = (now) => {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(target * eased);
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }
+
+    function jumpToLocation(loc) {
+      activeLocation = loc;
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      renderLocationChips();
+      renderSearchResults();
+      switchTab('search');
+    }
+
+    // =========================================================================
+    // 9. SLIDE-UP BOTTOM SHEET WITH LOVE / PRAYER INTERACTION
+    // =========================================================================
+    function findMember(id) {
+      if (id === 'root') return { type: 'root', data: familyData.root };
+      for (const b of familyData.branches) {
+        if (b.id === id) return { type: 'branch', data: b };
+        for (const c of b.children) {
+          if (c.id === id) return { type: 'child', data: c, parent: b };
+        }
+      }
+      return null;
+    }
+
+    function memberActionButton(name, isDeceased) {
+      const safeName = name.replace(/'/g, "\\'");
+      if (isDeceased) {
+        return `
+          <button onclick="triggerLoveBurst(event, 'prayer', '${safeName}')" class="w-full min-h-[46px] px-4 py-2.5 rounded-2xl text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-800 dark:text-amber-200 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+            <span class="candle-star">🕯️</span>
+            <span>Offer Prayers &amp; Remembrance</span>
+          </button>
+        `;
+      }
+      return `
+        <button onclick="triggerLoveBurst(event, 'family', '${safeName}')" class="w-full min-h-[46px] px-4 py-2.5 rounded-2xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-rose-700 dark:text-rose-200 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+          <span>❤️</span>
+          <span>Send Love</span>
+        </button>
+      `;
+    }
+
+    function openBottomSheet(id) {
+      const found = findMember(id);
+      if (!found) return;
+
+      const breadcrumb = document.getElementById('sheetBreadcrumb');
+      const body = document.getElementById('sheetBody');
+
+      if (found.type === 'root') {
+        const r = found.data;
+        breadcrumb.textContent = '1st Generation • വല്ലിപ്പ & വല്ലിമ്മ';
+        body.innerHTML = `
+          <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">Family Roots • വല്ലിപ്പ &amp; വല്ലിമ്മ</div>
+            <h2 class="text-xl font-bold text-stone-900 dark:text-amber-50">${r.father}</h2>
+            <div class="my-1 text-xs font-serif italic font-bold text-rose-600 dark:text-rose-300">&amp;</div>
+            <h3 class="text-xl font-bold text-stone-900 dark:text-amber-50">${r.mother}</h3>
+            <p class="mt-2 text-xs text-stone-600 dark:text-stone-300">Total 14 Children (11 Family Branches + 3 lost in childhood)</p>
+          </div>
+          ${memberActionButton('വല്ലിപ്പ & വല്ലിമ്മ', true)}
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2.5">11 Family Branches</h4>
+            <div class="space-y-2">
+              ${familyData.branches.map(b => `
+                <button onclick="openBottomSheet('${b.id}')" class="w-full min-h-[48px] text-left p-3 rounded-xl bg-ivory dark:bg-espressoLift border border-amber-900/10 dark:border-amber-200/[0.07] flex items-center justify-between active:scale-[0.99]">
+                  <div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-sm font-bold text-stone-900 dark:text-amber-50">${b.number}. ${b.name}</span>
+                      ${b.deceased ? deceasedBadge() : ''}
+                    </div>
+                    <div class="text-xs text-stone-500 dark:text-stone-400">${b.children.length} children</div>
+                  </div>
+                  <svg class="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (found.type === 'branch') {
+        const b = found.data;
+        breadcrumb.textContent = `Lineage: വല്ലിപ്പ & വല്ലിമ്മ → Branch ${b.number}`;
+        body.innerHTML = `
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-1">Generation: 2nd Generation</div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-xl font-bold text-stone-900 dark:text-amber-50">${b.name}</h2>
+              ${b.deceased ? deceasedBadge() : ''}
+            </div>
+            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Child of വി.കെ. മുഹമ്മദ് കുട്ടി &amp; കദീജ (ഉണ്ണിമ്മ)</p>
+          </div>
+
+          ${memberActionButton(b.name, b.deceased)}
+
+          <div class="p-4 rounded-2xl bg-ivory dark:bg-espressoLift border border-amber-900/10 dark:border-amber-200/[0.07] space-y-1.5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">Spouse</div>
+            <div class="text-sm space-y-1">
+              ${b.spouses.map(s => `<div class="flex items-center gap-2 flex-wrap"><span>${s.label}: <strong class="text-stone-900 dark:text-amber-50">${s.name}</strong></span>${s.deceased ? deceasedBadge() : ''}</div>`).join('')}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2.5">Children (${b.children.length})</h4>
+            <div class="space-y-2">
+              ${b.children.map(c => `
+                <button onclick="openBottomSheet('${c.id}')" class="w-full min-h-[52px] text-left p-3.5 rounded-xl bg-ivory dark:bg-espressoLift border border-amber-900/10 dark:border-amber-200/[0.07] flex items-center justify-between gap-2 active:scale-[0.99]">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-sm font-bold text-stone-900 dark:text-amber-50">${c.name}</span>
+                      ${c.deceased ? deceasedBadge() : ''}
+                    </div>
+                    ${c.place ? `<div class="mt-1">${placePill(c.place)}</div>` : ''}
+                  </div>
+                  <svg class="w-4 h-4 text-stone-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (found.type === 'child') {
+        const c = found.data, p = found.parent;
+        breadcrumb.textContent = `Lineage: വല്ലിപ്പ & വല്ലിമ്മ → ${p.name} → ${c.name}`;
+        body.innerHTML = `
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-1">Generation: 3rd Generation</div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 class="text-xl font-bold text-stone-900 dark:text-amber-50">${c.name}</h2>
+              ${c.deceased ? deceasedBadge() : ''}
+            </div>
+            ${c.place ? `<div class="mt-2"><span class="text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mr-1.5">Location:</span>${placePill(c.place)}</div>` : ''}
+          </div>
+
+          ${memberActionButton(c.name, c.deceased)}
+
+          ${c.spouses.length > 0 ? `
+            <div class="p-4 rounded-2xl bg-ivory dark:bg-espressoLift border border-amber-900/10 dark:border-amber-200/[0.07] space-y-1.5">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">Spouse</div>
+              <div class="text-sm space-y-1">
+                ${c.spouses.map(s => `<div class="flex items-center gap-2 flex-wrap"><span>${s.label}: <strong class="text-stone-900 dark:text-amber-50">${s.name}</strong></span>${s.deceased ? deceasedBadge() : ''}</div>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2">Parents (Branch ${p.number})</h4>
+            <button onclick="openBottomSheet('${p.id}')" class="w-full min-h-[56px] text-left p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-between gap-2 active:scale-[0.99]">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-sm font-bold text-stone-900 dark:text-amber-50">${p.name}</span>
+                  ${p.deceased ? deceasedBadge() : ''}
+                </div>
+                <div class="text-xs text-stone-600 dark:text-stone-300 mt-0.5">${formatSpouses(p.spouses)}</div>
+              </div>
+              <svg class="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        `;
+      }
+
+      const backdrop = document.getElementById('sheetBackdrop');
+      const sheet = document.getElementById('bottomSheet');
+      document.body.style.overflow = 'hidden';
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        sheet.classList.remove('translate-y-full');
+      });
+    }
+
+    function closeBottomSheet() {
+      const backdrop = document.getElementById('sheetBackdrop');
+      const sheet = document.getElementById('bottomSheet');
+      backdrop.classList.add('opacity-0');
+      sheet.classList.add('translate-y-full');
+      document.body.style.overflow = '';
+      setTimeout(() => backdrop.classList.add('hidden'), 250);
+    }
+
+    // =========================================================================
+    // 10. PINCH & PAN VISUAL CANVAS MODAL
+    // =========================================================================
+    function renderCanvasTree() {
+      const { root, branches } = familyData;
+      document.getElementById('canvasTreeContent').innerHTML = `
+        <div id="canvas-root-node" onclick="closeCanvasModal(); openBottomSheet('root')" class="w-[300px] p-4 rounded-2xl bg-ivoryCard dark:bg-espressoCard border-2 border-amber-500/50 text-center shadow-xl cursor-pointer">
+          <div class="text-[11px] font-semibold text-amber-700 dark:text-amber-300 mb-1">Family Heritage • വല്ലിപ്പ &amp; വല്ലിമ്മ</div>
+          <div class="text-base font-bold text-stone-900 dark:text-amber-50">${root.father}</div>
+          <div class="text-xs text-rose-500 my-0.5">&amp;</div>
+          <div class="text-base font-bold text-stone-900 dark:text-amber-50">${root.mother}</div>
+        </div>
+        <div class="htree-children">
+          ${branches.map(b => `
+            <div class="htree-branch w-[210px] shrink-0">
+              <div onclick="closeCanvasModal(); openBottomSheet('${b.id}')" class="w-full p-3 rounded-xl bg-ivoryCard dark:bg-espressoCard border border-amber-500/35 shadow-md cursor-pointer">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-bold text-emerald-700 dark:text-amber-300">Branch ${b.number}</span>
+                  ${b.deceased ? deceasedBadge() : ''}
+                </div>
+                <div class="text-sm font-bold text-stone-900 dark:text-amber-50 mt-0.5">${b.name}</div>
+                <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">${formatSpouses(b.spouses)}</div>
+              </div>
+              <div class="mt-2.5 w-full space-y-1.5 pl-3 border-l-2 border-amber-500/30">
+                ${b.children.map(c => `
+                  <div onclick="closeCanvasModal(); openBottomSheet('${c.id}')" class="p-2.5 rounded-lg bg-ivoryCard/90 dark:bg-espressoLift border border-amber-900/10 dark:border-white/[0.06] text-left cursor-pointer">
+                    <div class="flex items-center justify-between gap-1">
+                      <span class="text-xs font-semibold text-stone-900 dark:text-amber-50">${c.name}</span>
+                      ${c.deceased ? deceasedBadge() : ''}
+                    </div>
+                    ${c.place ? `<div class="text-[10px] text-emerald-700 dark:text-emerald-400 mt-0.5">📍 ${c.place}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function applyCanvasTransform() {
+      document.getElementById('canvasInner').style.transform = `translate(${cPanX}px, ${cPanY}px) scale(${cScale})`;
+    }
+
+    function zoomCanvas(delta) {
+      const next = Math.min(1.8, Math.max(0.22, cScale + delta));
+      const vp = document.getElementById('canvasViewport');
+      const cx = vp.clientWidth / 2, cy = vp.clientHeight / 2;
+      const ratio = next / cScale;
+      cPanX = cx - (cx - cPanX) * ratio;
+      cPanY = cy - (cy - cPanY) * ratio;
+      cScale = next;
+      applyCanvasTransform();
+    }
+
+    function resetCanvasView() {
+      const vp = document.getElementById('canvasViewport');
+      const inner = document.getElementById('canvasInner');
+      const rootNode = document.getElementById('canvas-root-node');
+      if (!vp || !inner || !rootNode) return;
+      cScale = 0.55;
+      inner.style.transform = 'translate(0px, 0px) scale(1)';
+      const rRect = rootNode.getBoundingClientRect();
+      const iRect = inner.getBoundingClientRect();
+      const rootCenterX = (rRect.left - iRect.left) + rRect.width / 2;
+      cPanX = vp.clientWidth / 2 - rootCenterX * cScale;
+      cPanY = 24;
+      applyCanvasTransform();
+    }
+
+    function openCanvasModal() {
+      const modal = document.getElementById('canvasModal');
+      document.body.style.overflow = 'hidden';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderCanvasTree();
+      requestAnimationFrame(() => resetCanvasView());
+    }
+
+    function closeCanvasModal() {
+      const modal = document.getElementById('canvasModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function initCanvasTouchAndMouse() {
+      const vp = document.getElementById('canvasViewport');
+      vp.addEventListener('mousedown', (e) => { isCanvasDragging = true; cStartX = e.clientX - cPanX; cStartY = e.clientY - cPanY; });
+      window.addEventListener('mousemove', (e) => { if (!isCanvasDragging) return; cPanX = e.clientX - cStartX; cPanY = e.clientY - cStartY; applyCanvasTransform(); });
+      window.addEventListener('mouseup', () => { isCanvasDragging = false; });
+      vp.addEventListener('wheel', (e) => { e.preventDefault(); zoomCanvas(e.deltaY < 0 ? 0.1 : -0.1); }, { passive: false });
+
+      vp.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          isCanvasDragging = true;
+          cStartX = e.touches[0].clientX - cPanX;
+          cStartY = e.touches[0].clientY - cPanY;
+        } else if (e.touches.length === 2) {
+          isCanvasDragging = false;
+          pinchStartDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+          pinchStartScale = cScale;
+        }
+      }, { passive: true });
+
+      vp.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 1 && isCanvasDragging) {
+          cPanX = e.touches[0].clientX - cStartX;
+          cPanY = e.touches[0].clientY - cStartY;
+          applyCanvasTransform();
+        } else if (e.touches.length === 2 && pinchStartDist > 0) {
+          const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+          const nextScale = Math.min(1.8, Math.max(0.22, pinchStartScale * (dist / pinchStartDist)));
+          const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+          const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+          const ratio = nextScale / cScale;
+          cPanX = cx - (cx - cPanX) * ratio;
+          cPanY = cy - (cy - cPanY) * ratio;
+          cScale = nextScale;
+          applyCanvasTransform();
+        }
+      }, { passive: true });
+
+      vp.addEventListener('touchend', () => { isCanvasDragging = false; pinchStartDist = 0; });
+    }
+
+    // =========================================================================
+    // 11. SCROLL EFFECTS & BOOTSTRAP
+    // =========================================================================
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function initScrollEffects() {
+      const progressBar = document.getElementById('scrollProgressBar');
+      const header = document.getElementById('appHeader');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+
+      const onScroll = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+
+        if (progressBar) progressBar.style.width = `${progress}%`;
+        if (header) header.classList.toggle('header-scrolled', scrollTop > 20);
+        if (backToTopBtn) {
+          const show = scrollTop > 250;
+          backToTopBtn.classList.toggle('opacity-0', !show);
+          backToTopBtn.classList.toggle('translate-y-4', !show);
+          backToTopBtn.classList.toggle('pointer-events-none', !show);
+        }
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    // =========================================================================
+    // 12. GATHERING CELEBRATION CONFETTI, SPOTLIGHT & SOFT BACKGROUND MUSIC
+    // =========================================================================
+    const GATHERING_QUOTES = [
+      'കുടുംബ സംഗമം ആശംസകൾ! Wishing everyone a joyful & blessed family gathering 🎉❤️',
+      'Together again — celebrating the roots & branches of വി.കെ. മുഹമ്മദ് കുട്ടി & കദീജ (ഉണ്ണിമ്മ) ✨',
+      'May laughter, warm memories, and love echo through our family today & always 🌿💛'
+    ];
+    let gatheringQuoteIdx = 0;
+
+    // --- A. 60fps Confetti & Golden Sparkle Canvas ---
+    let confettiCanvas = null;
+    let confettiCtx = null;
+    let confettiParticles = [];
+    let confettiRaf = null;
+
+    function initCelebrationCanvas() {
+      confettiCanvas = document.getElementById('celebrationCanvas');
+      if (!confettiCanvas) return;
+      confettiCtx = confettiCanvas.getContext('2d');
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        confettiCanvas.width = window.innerWidth * dpr;
+        confettiCanvas.height = window.innerHeight * dpr;
+        confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+    }
+
+    function launchConfetti(originX, originY, count = 55) {
+      if (!confettiCtx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const colors = ['#D4A359', '#F5C26B', '#D97B8A', '#2E7D60', '#FDE68A', '#F9A8D4', '#6EE7B7'];
+      const shapes = ['ribbon', 'circle', 'diamond'];
+
+      for (let i = 0; i < count; i++) {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+        const speed = 4.5 + Math.random() * 8.5;
+        confettiParticles.push({
+          x: originX + (Math.random() - 0.5) * 28,
+          y: originY + (Math.random() - 0.5) * 14,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          gravity: 0.16 + Math.random() * 0.08,
+          drag: 0.985,
+          w: 5 + Math.random() * 5,
+          h: 3 + Math.random() * 4,
+          color: colors[i % colors.length],
+          shape: shapes[i % shapes.length],
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.18,
+          wobble: Math.random() * Math.PI * 2,
+          alpha: 1,
+          decay: 0.008 + Math.random() * 0.006
+        });
+      }
+
+      if (!confettiRaf) animateConfetti();
+    }
+
+    function animateConfetti() {
+      if (!confettiCtx) return;
+      confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      confettiParticles = confettiParticles.filter(p => p.alpha > 0.02 && p.y < window.innerHeight + 30);
+      for (const p of confettiParticles) {
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx + Math.sin(p.wobble) * 0.45;
+        p.y += p.vy;
+        p.wobble += 0.12;
+        p.rot += p.rotSpeed;
+        p.alpha -= p.decay;
+
+        confettiCtx.save();
+        confettiCtx.globalAlpha = Math.max(0, p.alpha);
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate(p.rot);
+        confettiCtx.fillStyle = p.color;
+
+        if (p.shape === 'circle') {
+          confettiCtx.beginPath();
+          confettiCtx.arc(0, 0, p.w * 0.42, 0, Math.PI * 2);
+          confettiCtx.fill();
+        } else if (p.shape === 'diamond') {
+          confettiCtx.beginPath();
+          confettiCtx.moveTo(0, -p.w * 0.55);
+          confettiCtx.lineTo(p.w * 0.45, 0);
+          confettiCtx.lineTo(0, p.w * 0.55);
+          confettiCtx.lineTo(-p.w * 0.45, 0);
+          confettiCtx.closePath();
+          confettiCtx.fill();
+        } else {
+          confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        }
+        confettiCtx.restore();
+      }
+
+      if (confettiParticles.length > 0) {
+        confettiRaf = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        confettiRaf = null;
+      }
+    }
+
+    function triggerGatheringCelebration(event) {
+      if (event) event.stopPropagation();
+      const x = (event && event.clientX) ? event.clientX : window.innerWidth / 2;
+      const y = (event && event.clientY) ? event.clientY : window.innerHeight * 0.38;
+
+      launchConfetti(x, y, 65);
+      setTimeout(() => launchConfetti(window.innerWidth * 0.22, window.innerHeight * 0.45, 30), 160);
+      setTimeout(() => launchConfetti(window.innerWidth * 0.78, window.innerHeight * 0.45, 30), 260);
+      showBlessingToast(GATHERING_QUOTES[gatheringQuoteIdx++ % GATHERING_QUOTES.length]);
+
+      if (!musicPlaying && !musicUserDismissed) {
+        startMusicSmoothly();
+      }
+    }
+
+    // --- B. Interactive Family Spotlight (Gathering Icebreaker) ---
+    let lastSpotlightId = '';
+
+    function highlightRandomMember(event) {
+      if (event) event.stopPropagation();
+      if (activeTab !== 'tree') switchTab('tree');
+
+      const pool = [];
+      familyData.branches.forEach(b => {
+        b.children.forEach(c => {
+          pool.push({ type: 'child', branch: b, member: c });
+        });
+      });
+
+      const choices = pool.filter(item => item.member.id !== lastSpotlightId);
+      const pick = choices[Math.floor(Math.random() * choices.length)] || pool[0];
+      if (!pick) return;
+
+      lastSpotlightId = pick.member.id;
+      expandedBranches.add(pick.branch.id);
+      renderVerticalTree(true);
+
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`child-card-${pick.member.id}`);
+        if (el) {
+          document.querySelectorAll('.spotlight-active').forEach(node => node.classList.remove('spotlight-active'));
+          const headerOffset = 90;
+          const rect = el.getBoundingClientRect();
+          const targetY = window.scrollY + rect.top - headerOffset;
+          window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+
+          setTimeout(() => {
+            el.classList.add('spotlight-active');
+            const cardRect = el.getBoundingClientRect();
+            launchConfetti(cardRect.left + cardRect.width / 2, Math.max(80, cardRect.top + 16), 28);
+          }, 260);
+        }
+      });
+
+      const placeLabel = pick.member.place ? ` • 📍 ${pick.member.place}` : '';
+      showBlessingToast(`✨ Family Spotlight: ${pick.member.name} (Branch ${pick.branch.number}: ${pick.branch.name}${placeLabel})`);
+    }
+
+    // --- C. Gentle Soft Background Music Engine (Low & Peaceful Volume) ---
+    let bgAudio = null;
+    let musicPlaying = false;
+    let musicUserDismissed = false;
+    let targetMusicVolume = 0.04; // Very soft 4% volume so it stays gentle & quiet
+    let volumeFadeTimer = null;
+
+    function updateMusicUI() {
+      const btn = document.getElementById('musicToggleBtn');
+      const label = document.getElementById('musicBtnLabel');
+      const banner = document.getElementById('musicWelcomeBanner');
+
+      if (btn) {
+        btn.classList.toggle('music-playing', musicPlaying);
+        btn.classList.toggle('bg-emerald-600/15', musicPlaying);
+        btn.classList.toggle('border-emerald-500/40', musicPlaying);
+        btn.classList.toggle('text-emerald-700', musicPlaying);
+        btn.classList.toggle('dark:text-emerald-300', musicPlaying);
+      }
+      if (label) {
+        label.textContent = musicPlaying ? 'Playing' : 'Music';
+      }
+      if (banner && (musicPlaying || musicUserDismissed)) {
+        banner.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      }
+    }
+
+    function fadeAudioVolume(toVolume, durationMs = 1800, onComplete = null) {
+      if (!bgAudio) return;
+      clearInterval(volumeFadeTimer);
+      const startVol = bgAudio.volume;
+      const steps = Math.max(10, Math.round(durationMs / 50));
+      let step = 0;
+
+      volumeFadeTimer = setInterval(() => {
+        step++;
+        const progress = Math.min(1, step / steps);
+        const nextVol = startVol + (toVolume - startVol) * progress;
+        bgAudio.volume = Math.max(0, Math.min(0.15, nextVol));
+        if (progress >= 1) {
+          clearInterval(volumeFadeTimer);
+          volumeFadeTimer = null;
+          if (onComplete) onComplete();
+        }
+      }, 50);
+    }
+
+    function startMusicSmoothly() {
+      if (!bgAudio) return Promise.resolve(false);
+      bgAudio.volume = 0;
+      const playPromise = bgAudio.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        return playPromise.then(() => {
+          musicPlaying = true;
+          updateMusicUI();
+          fadeAudioVolume(targetMusicVolume, 2200);
+          return true;
+        }).catch(() => {
+          musicPlaying = false;
+          updateMusicUI();
+          return false;
+        });
+      }
+      musicPlaying = true;
+      updateMusicUI();
+      fadeAudioVolume(targetMusicVolume, 2200);
+      return Promise.resolve(true);
+    }
+
+    function pauseMusicSmoothly() {
+      if (!bgAudio) return;
+      musicPlaying = false;
+      updateMusicUI();
+      fadeAudioVolume(0, 420, () => {
+        if (!musicPlaying && bgAudio) bgAudio.pause();
+      });
+    }
+
+    function toggleMusic(event) {
+      if (event) event.stopPropagation();
+      if (musicPlaying) {
+        musicUserDismissed = true;
+        pauseMusicSmoothly();
+        showBlessingToast('Background music paused');
+      } else {
+        musicUserDismissed = false;
+        startMusicSmoothly().then(ok => {
+          if (ok) showBlessingToast('🎶 Playing soft & peaceful gathering music');
+        });
+      }
+    }
+
+    function setMusicVolume(percentValue) {
+      const pct = Math.max(1, Math.min(15, parseInt(percentValue, 10) || 4));
+      targetMusicVolume = pct / 100;
+      const label = document.getElementById('musicVolumeLabel');
+      if (label) label.textContent = `${pct}%`;
+      if (bgAudio && musicPlaying) {
+        clearInterval(volumeFadeTimer);
+        bgAudio.volume = targetMusicVolume;
+      }
+    }
+
+    function toggleVolumePopover(event) {
+      if (event) event.stopPropagation();
+      const pop = document.getElementById('musicVolumePopover');
+      if (pop) pop.classList.toggle('hidden');
+    }
+
+    function enterGatheringWithMusic(event) {
+      if (event) event.stopPropagation();
+      musicUserDismissed = false;
+      triggerGatheringCelebration(event);
+    }
+
+    function dismissMusicBanner(event) {
+      if (event) event.stopPropagation();
+      musicUserDismissed = true;
+      updateMusicUI();
+    }
+
+    function initMusicEngine() {
+      bgAudio = document.getElementById('bgMusic');
+      if (!bgAudio) return;
+      bgAudio.volume = 0;
+
+      // Auto-start gentle soft music on first tap/interaction if not dismissed
+      const autoStartHandler = () => {
+        if (!musicPlaying && !musicUserDismissed) {
+          startMusicSmoothly();
+        }
+      };
+      document.addEventListener('pointerdown', autoStartHandler, { once: true, passive: true });
+      document.addEventListener('keydown', autoStartHandler, { once: true });
+
+      // Close volume popover when tapping outside
+      document.addEventListener('click', (e) => {
+        const pop = document.getElementById('musicVolumePopover');
+        const trigger = document.getElementById('volumePopoverBtn');
+        if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target) && trigger && !trigger.contains(e.target)) {
+          pop.classList.add('hidden');
+        }
+      });
+
+      updateMusicUI();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initCelebrationCanvas();
+      initMusicEngine();
+      initAmbientParticles();
+      renderVerticalTree();
+      renderLocationChips();
+      renderSearchResults();
+      renderOverview();
+      initCanvasTouchAndMouse();
+      initScrollEffects();
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderSearchResults();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeBottomSheet();
+          closeCanvasModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
